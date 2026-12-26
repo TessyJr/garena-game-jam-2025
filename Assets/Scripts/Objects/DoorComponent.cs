@@ -13,7 +13,7 @@ public class DoorComponent : MonoBehaviour
 
     private void Awake()
     {
-        if (_door == null || _doorCollider == null || _exit == null || !_exit.isActiveAndEnabled)
+        if (_door == null || _doorCollider == null || _exit == null)
         {
             Debug.LogError($"{gameObject.scene.name}/{name}: assign the door animator, blocking collider and active exit.", this);
             enabled = false;
