@@ -312,7 +312,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3119293084440171882}
-  - component: {fileID: 1814050732554339217}
   - component: {fileID: 6658525743352144682}
   m_Layer: 5
   m_Name: KeySlots
@@ -342,25 +341,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 234, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1814050732554339217
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3235173758291005013}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2cc9a430b80f84390abf6ef4138081e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  keySlots: []
-  _wKeySprite: {fileID: 0}
-  _aKeySprite: {fileID: 0}
-  _sKeySprite: {fileID: 0}
-  _dKeySprite: {fileID: 0}
-  _spaceKeySprite: {fileID: 0}
-  _emptyKeySprite: {fileID: 0}
 --- !u!114 &6658525743352144682
 MonoBehaviour:
   m_ObjectHideFlags: 0

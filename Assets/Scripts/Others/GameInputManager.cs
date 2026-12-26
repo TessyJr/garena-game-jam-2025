@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class GameInputManager : MonoBehaviour
@@ -14,7 +14,9 @@ public class GameInputManager : MonoBehaviour
     [SerializeField] private bool buttonD;
     [SerializeField] private bool buttonSPACE;
 
-    private readonly HashSet<KeyCode> activeKeys = new();
+    // Slot indices stay fixed for the HUD and touch controls. None marks an empty slot.
+    private readonly KeyCode[] slots = new KeyCode[Capacity];
+    public event Action SlotsChanged;
     private AudioSource audioSource;
 
     private void Awake()
@@ -38,26 +40,40 @@ public class GameInputManager : MonoBehaviour
 
     private void AddStartingKey(KeyCode key)
     {
-        if (activeKeys.Count < Capacity)
-            activeKeys.Add(key);
-        else
+        if (!TryFillSlot(key))
             Debug.LogWarning($"{gameObject.scene.name}/{name}: select at most {Capacity} starting keys. Ignoring {key}.", this);
     }
 
-    public bool IsButtonActive(KeyCode key) => activeKeys.Contains(key);
+    public KeyCode GetKeyInSlot(int index) => slots[index];
+
+    public bool IsButtonActive(KeyCode key) => key != KeyCode.None && Array.IndexOf(slots, key) >= 0;
+
+    private bool TryFillSlot(KeyCode key)
+    {
+        int index = Array.IndexOf(slots, KeyCode.None);
+        if (index < 0 || IsButtonActive(key)) return false;
+        slots[index] = key;
+        return true;
+    }
 
     public bool TryEquip(KeyCode key)
     {
-        if (activeKeys.Count >= Capacity) return false;
         if (key != KeyCode.W && key != KeyCode.A && key != KeyCode.S &&
             key != KeyCode.D && key != KeyCode.Space) return false;
-        if (!activeKeys.Add(key)) return false;
+        if (!TryFillSlot(key)) return false;
 
+        SlotsChanged?.Invoke();
         if (audioSource != null) audioSource.Play();
         return true;
     }
 
-    public void Unequip(KeyCode key) => activeKeys.Remove(key);
+    public void Unequip(KeyCode key)
+    {
+        int index = Array.IndexOf(slots, key);
+        if (index < 0 || key == KeyCode.None) return;
+        slots[index] = KeyCode.None;
+        SlotsChanged?.Invoke();
+    }
 
     private void OnDestroy()
     {

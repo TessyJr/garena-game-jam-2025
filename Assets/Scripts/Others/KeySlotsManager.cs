@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections.Generic;
 
 public class KeySlotsManager : MonoBehaviour
 {
@@ -22,37 +21,33 @@ public class KeySlotsManager : MonoBehaviour
         _inputManager = GameInputManager.Instance;
         if (_inputManager == null)
         {
-            Debug.LogError("GameInputManager.Instance is null. Make sure it is properly initialized.");
+            Debug.LogError("GameInputManager.Instance is null. Make sure it is properly initialized.", this);
+            return;
         }
+        _inputManager.SlotsChanged += UpdateKeySlots;
+        UpdateKeySlots();
     }
 
-    private void Update()
+    private void OnDestroy()
     {
-        UpdateKeySlots();
+        if (_inputManager != null) _inputManager.SlotsChanged -= UpdateKeySlots;
     }
 
     private void UpdateKeySlots()
     {
-        if (_inputManager == null) return;
-
-        List<Sprite> activeButtons = GetActiveButtons();
-
         for (int i = 0; i < keySlots.Length; i++)
         {
-            keySlots[i].sprite = i < activeButtons.Count ? activeButtons[i] : _emptyKeySprite;
+            if (keySlots[i] == null) continue;
+            var key = i < GameInputManager.Capacity ? _inputManager.GetKeyInSlot(i) : KeyCode.None;
+            keySlots[i].sprite = key switch
+            {
+                KeyCode.W => _wKeySprite,
+                KeyCode.A => _aKeySprite,
+                KeyCode.S => _sKeySprite,
+                KeyCode.D => _dKeySprite,
+                KeyCode.Space => _spaceKeySprite,
+                _ => _emptyKeySprite
+            };
         }
-    }
-
-    private List<Sprite> GetActiveButtons()
-    {
-        List<Sprite> activeButtons = new List<Sprite>();
-
-        if (_inputManager.IsButtonActive(KeyCode.W)) activeButtons.Add(_wKeySprite);
-        if (_inputManager.IsButtonActive(KeyCode.A)) activeButtons.Add(_aKeySprite);
-        if (_inputManager.IsButtonActive(KeyCode.S)) activeButtons.Add(_sKeySprite);
-        if (_inputManager.IsButtonActive(KeyCode.D)) activeButtons.Add(_dKeySprite);
-        if (_inputManager.IsButtonActive(KeyCode.Space)) activeButtons.Add(_spaceKeySprite);
-
-        return activeButtons;
     }
 }
