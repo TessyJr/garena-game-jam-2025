@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class LevelButtonComponent : MonoBehaviour
 {
-    [SerializeField] private string sceneName;
+    [SerializeField, BuildScene] private string sceneName;
     [SerializeField] private Button button;
     [SerializeField] private PlayerMovementComponent _playerMovement;
     private float _movementAmount = 16f;
@@ -14,6 +14,12 @@ public class LevelButtonComponent : MonoBehaviour
     {
         if (button != null)
         {
+            if (string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogError($"{gameObject.scene.name}/{name}: assign an enabled level in Build Settings. Current value: '{sceneName}'.", this);
+                button.interactable = false;
+                return;
+            }
             button.onClick.AddListener(ChangeScene);
         }
     }

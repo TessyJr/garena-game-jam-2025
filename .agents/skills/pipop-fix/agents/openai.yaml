@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pipop’s Factory Fixes"
+  short_description: "Fix Unity gameplay and prefab risks in Pipop’s Factory"
+  default_prompt: "Use $pipop-fix to fix the platform button defaults and protect existing level overrides."

@@ -5,33 +5,44 @@ public class DoorComponent : MonoBehaviour
 {
     [SerializeField] private Animator _door;
     [SerializeField] private BoxCollider2D _doorCollider;
+    [SerializeField] private DoorTeleporterComponent _exit;
     [SerializeField] private AudioSource _lockedSound;
     [SerializeField] private AudioSource _unlockedSound;
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            PlayerKeyComponent key = other.gameObject.GetComponent<PlayerKeyComponent>();
-            if (key != null && key._keyObtained == true)
-            {
-                _door.SetBool("isOpened", true);
-                _unlockedSound.Play();
-                key.DropKey();
+    private bool _opening;
 
-                StartCoroutine(DestroyDoorColliderWithDelay());
-            }
-            else
-            {
-                _lockedSound.Play();
-            }
+    private void Awake()
+    {
+        if (_door == null || _doorCollider == null || _exit == null || !_exit.isActiveAndEnabled)
+        {
+            Debug.LogError($"{gameObject.scene.name}/{name}: assign the door animator, blocking collider and active exit.", this);
+            enabled = false;
+            return;
         }
+        if (!_exit.ValidateDestination()) enabled = false;
     }
 
-    private IEnumerator DestroyDoorColliderWithDelay()
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!isActiveAndEnabled || _opening || !other.CompareTag("Player")) return;
+        if (!other.TryGetComponent(out PlayerKeyComponent key) || !key._keyObtained)
+        {
+            if (_lockedSound != null) _lockedSound.Play();
+            return;
+        }
+
+        if (_exit == null || !_exit.isActiveAndEnabled || !_exit.ValidateDestination()) return;
+        _opening = true;
+        _door.SetBool("isOpened", true);
+        if (_unlockedSound != null) _unlockedSound.Play();
+        key.DropKey();
+        StartCoroutine(OpenAfterAnimation());
+    }
+
+    private IEnumerator OpenAfterAnimation()
     {
         yield return new WaitForSeconds(0.5f);
-
-        Destroy(_doorCollider);
+        _doorCollider.enabled = false;
+        _exit.Unlock();
     }
 }

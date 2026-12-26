@@ -4962,10 +4962,6 @@ PrefabInstance:
       propertyPath: buttonSPACE
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1142607385429016765, guid: 3b20e57ba83fe4b50815ec511509d365, type: 3}
-      propertyPath: buttonSpace
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2879602046648437909, guid: 3b20e57ba83fe4b50815ec511509d365, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

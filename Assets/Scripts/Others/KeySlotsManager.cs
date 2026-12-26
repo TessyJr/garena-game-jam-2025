@@ -47,11 +47,11 @@ public class KeySlotsManager : MonoBehaviour
     {
         List<Sprite> activeButtons = new List<Sprite>();
 
-        if (_inputManager.buttonW) activeButtons.Add(_wKeySprite);
-        if (_inputManager.buttonA) activeButtons.Add(_aKeySprite);
-        if (_inputManager.buttonS) activeButtons.Add(_sKeySprite);
-        if (_inputManager.buttonD) activeButtons.Add(_dKeySprite);
-        if (_inputManager.buttonSPACE) activeButtons.Add(_spaceKeySprite);
+        if (_inputManager.IsButtonActive(KeyCode.W)) activeButtons.Add(_wKeySprite);
+        if (_inputManager.IsButtonActive(KeyCode.A)) activeButtons.Add(_aKeySprite);
+        if (_inputManager.IsButtonActive(KeyCode.S)) activeButtons.Add(_sKeySprite);
+        if (_inputManager.IsButtonActive(KeyCode.D)) activeButtons.Add(_dKeySprite);
+        if (_inputManager.IsButtonActive(KeyCode.Space)) activeButtons.Add(_spaceKeySprite);
 
         return activeButtons;
     }

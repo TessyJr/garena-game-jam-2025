@@ -126,13 +126,13 @@ public class PlayerMovementComponent : MonoBehaviour
             return;
         }
 
-        if (Input.GetKey(KeyCode.A) && GameInputManager.Instance.buttonA)
+        if (Input.GetKey(KeyCode.A) && GameInputManager.Instance.IsButtonActive(KeyCode.A))
         {
             _horizontalMoveInput = -1f;
             if (_direction == Direction.Right) Flip();
             _direction = Direction.Left;
         }
-        else if (Input.GetKey(KeyCode.D) && GameInputManager.Instance.buttonD)
+        else if (Input.GetKey(KeyCode.D) && GameInputManager.Instance.IsButtonActive(KeyCode.D))
         {
             _horizontalMoveInput = 1f;
             if (_direction == Direction.Left) Flip();
@@ -153,7 +153,7 @@ public class PlayerMovementComponent : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Space) && GameInputManager.Instance.buttonSPACE)
+        if (Input.GetKeyDown(KeyCode.Space) && GameInputManager.Instance.IsButtonActive(KeyCode.Space))
         {
             _isJumping = true;
             _dust.Play();
@@ -174,7 +174,7 @@ public class PlayerMovementComponent : MonoBehaviour
         {
             GameObject currentLadder = Physics2D.OverlapBox(_ladderChecker.bounds.center, _ladderChecker.bounds.size, 0, LayerMask.GetMask("Ladder")).gameObject;
 
-            if (Input.GetKey(KeyCode.W) && GameInputManager.Instance.buttonW)
+            if (Input.GetKey(KeyCode.W) && GameInputManager.Instance.IsButtonActive(KeyCode.W))
             {
                 if (!_isClimbing)
                 {
@@ -227,21 +227,15 @@ public class PlayerMovementComponent : MonoBehaviour
             return;
         }
 
-        _isOnPipe = Physics2D.OverlapBox(_pipeChecker.bounds.center, _pipeChecker.bounds.size, 0, LayerMask.GetMask("Pipe"));
+        Collider2D pipeCollider = Physics2D.OverlapBox(_pipeChecker.bounds.center, _pipeChecker.bounds.size, 0, LayerMask.GetMask("Pipe"));
+        _isOnPipe = pipeCollider != null;
+        if (!_isOnPipe || !Input.GetKeyDown(KeyCode.S) || !GameInputManager.Instance.IsButtonActive(KeyCode.S)) return;
 
-        if (_isOnPipe)
+        PipeComponent currentPipe = pipeCollider.GetComponentInParent<PipeComponent>();
+        if (currentPipe != null && currentPipe.isActiveAndEnabled && currentPipe.TryGetArrival(out Vector3 arrival))
         {
-            Collider2D pipeCollider = Physics2D.OverlapBox(_pipeChecker.bounds.center, _pipeChecker.bounds.size, 0, LayerMask.GetMask("Pipe"));
-            PipeComponent currentPipe = pipeCollider.gameObject.GetComponentInParent<PipeComponent>();
-
-            if (Input.GetKeyDown(KeyCode.S) && GameInputManager.Instance.buttonS)
-            {
-                if (currentPipe != null && currentPipe.LinkedPipe != null)
-                {
-                    _teleportSound.Play();
-                    transform.position = currentPipe.LinkedPipe.GetChild(0).position;
-                }
-            }
+            if (_teleportSound != null) _teleportSound.Play();
+            transform.position = arrival;
         }
     }
 

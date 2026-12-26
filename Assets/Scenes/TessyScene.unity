@@ -859,6 +859,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   LinkedPipe: {fileID: 75986625}
+  arrivalPoint: {fileID: 776286217}
 --- !u!61 &764545567
 BoxCollider2D:
   m_ObjectHideFlags: 0

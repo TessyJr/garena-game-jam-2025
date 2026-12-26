@@ -146,6 +146,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   LinkedPipe: {fileID: 0}
+  arrivalPoint: {fileID: 4709687712084022321}
+  arrivalOnly: 0
 --- !u!1 &2196382679260941750
 GameObject:
   m_ObjectHideFlags: 0

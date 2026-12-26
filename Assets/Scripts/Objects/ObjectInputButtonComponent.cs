@@ -37,13 +37,10 @@ public class ObjectInputButtonComponent : MonoBehaviour
 
         _isGrounded = Physics2D.OverlapBox(_groundChecker.bounds.center, _groundChecker.bounds.size, 0, LayerMask.GetMask("Ground", "Pipe"));
 
-        if (_isOverlapWithPlayer != null && _isGrounded)
+        if (_isOverlapWithPlayer != null && _isGrounded && GameInputManager.Instance != null &&
+            GameInputManager.Instance.TryEquip(_keyCode))
         {
-            if (!GameInputManager.Instance.Is2ButtonsActive())
-            {
-                EnableKey();
-                Destroy(gameObject);
-            }
+            Destroy(gameObject);
         }
     }
 
@@ -66,14 +63,6 @@ public class ObjectInputButtonComponent : MonoBehaviour
             case KeyCode.Space:
                 _spriteRenderer.sprite = _spaceKeySprite;
                 break;
-        }
-    }
-
-    private void EnableKey()
-    {
-        if (GameInputManager.Instance != null)
-        {
-            GameInputManager.Instance.SetButtonState(_keyCode.ToString(), true);
         }
     }
 

@@ -764,6 +764,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1032515259049993635, guid: 0f9f024c73b684a4a9d87e7b115d3c81, type: 3}
+      propertyPath: arrivalOnly
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -929,10 +933,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1142607385429016765, guid: 3b20e57ba83fe4b50815ec511509d365, type: 3}
       propertyPath: buttonSPACE
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1142607385429016765, guid: 3b20e57ba83fe4b50815ec511509d365, type: 3}
-      propertyPath: buttonSpace
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2879602046648437909, guid: 3b20e57ba83fe4b50815ec511509d365, type: 3}
